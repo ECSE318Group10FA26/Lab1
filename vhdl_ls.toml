@@ -18,6 +18,8 @@ l3p1.files = ["l3p1/src/*.vhd", "l3p1/tb/*.vhd"]
 l3p2.files = ["l3p2/src/*.vhd", "l3p2/tb/*.vhd"]
 l4p1.files = ["l4p1/src/*.vhd", "l4p1/tb/*.vhd"]
 l4p2.files = ["l4p2/src/*.vhd", "l4p2/tb/*.vhd"]
+l4p4.files = ["l4p4/src/*.vhd", "l4p4/tb/*.vhd"]
+l4p5.files = ["l4p5/src/*.vhd", "l4p5/tb/*.vhd"]
 
 # common/lib/vhdl/<dir> -> library <dir with '/' as '_'>
 util.files = ["common/lib/vhdl/util/*.vhd"]
