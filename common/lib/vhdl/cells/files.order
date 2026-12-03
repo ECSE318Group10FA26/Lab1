@@ -1,8 +1,13 @@
 # compile order for library "cells" (dependency order - full_adder is used
-# by cas and csa_wide, and cas by cas_row and csa); see common/run.do
+# by cas and csa_wide, and cas by cas_row and csa; mux/demux/dff are used by
+# ram; see common/run.do)
 full_adder.vhd
 cas.vhd
 cas_row.vhd
 csa.vhd
 csa_wide.vhd
+dff.vhd
+demux.vhd
+mux.vhd
+ram.vhd
 dff_sc.vhd

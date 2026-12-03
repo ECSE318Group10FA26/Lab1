@@ -2,6 +2,10 @@
 
 This repo contains group 10's problem solutions for the ECSE 318 Labs.
 
+## Reports
+
+All reports can be found in the `docs` directory.
+
 ## Entering the dev environment
 
 ### With Nix
@@ -76,7 +80,7 @@ Current libraries:
 | -------- | --------------------------- | ----------------------------------------------------------- |
 | `util`   | `common/lib/vhdl/util/`     | general helpers (`util_pkg`: `clog2`, `is_pow2`, `to_sl`, ...) |
 | `util_tb`| `common/lib/vhdl/util/tb/`  | testbench helpers (`tb_pkg`: `check`, `check_eq`)           |
-| `cells`  | `common/lib/vhdl/cells/`    | structural cells (`full_adder`, `cas`, `cas_row`, `csa`, `csa_wide`, `dff_sc`) |
+| `cells`  | `common/lib/vhdl/cells/`    | structural cells (`full_adder`, `cas`, `cas_row`, `csa`, `csa_wide`, `dff`, `dff_sc`, `mux`, `demux`, `ram`) |
 | `arith`  | `common/lib/vhdl/arith/`    | arithmetic units (`conditional_sum_adder`, `add_sub`, `parallel_multiplier`, `shift_add_multiplier`, `multi_operand_adder`) |
 
 `sim.sh` compiles all of them before the problem sources, ordered by the
