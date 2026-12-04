@@ -15,3 +15,10 @@ out
 
 # Python
 __pycache__
+
+# labs 5-6 (C builds)
+build/
+a.out
+lex.yy.c
+parse.tab.c
+parse.tab.h

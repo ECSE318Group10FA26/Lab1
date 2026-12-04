@@ -13,6 +13,12 @@
       system:
       let
         pkgs = inputs.nixpkgs.legacyPackages.${system};
+        # circuit files for labs 5-6, leave them as given
+        netlists = [
+          "common/circuits/*"
+          "l5/*"
+          "l6/*"
+        ];
         treefmtconfig = inputs.treefmt-nix.lib.evalModule pkgs {
           projectRootFile = "flake.nix";
           programs = {
@@ -45,10 +51,10 @@
                 "*.vh"
                 "*.svh"
               ];
+              excludes = netlists;
             };
             verible-verilog-lint = {
               command = "${pkgs.verible}/bin/verible-verilog-lint";
-              # Use --autofix=inplace to let treefmt apply fixable lint rules automatically
               options = [ "--autofix=inplace" ];
               includes = [
                 "*.v"
@@ -56,13 +62,10 @@
                 "*.vh"
                 "*.svh"
               ];
+              excludes = netlists;
             };
             slang-lint = {
-              # slang lints whole designs, not single files: the lint unit is
-              # one problem (lib + sources) plus EACH testbench in tb/ as its
-              # own top (top module name = file name, repo convention).
-              # The changed-file list treefmt passes as arguments is ignored;
-              # treefmt runs this from the project root.
+              # lints every problem with each tb as the top, file args are ignored
               command = pkgs.writeShellScriptBin "slang-lint" ''
                 rc=0
                 for env in */problem.env; do
@@ -77,8 +80,7 @@
                     for d in ''${LIB_DIRS:-}; do
                       for g in "$d"/**/*.v; do sources+=("$g"); done
                     done
-                    # --timescale mirrors the -timescale flag in common/run.do:
-                    # default time base for library modules (tbs set their own)
+                    # same timescale as common/run.do
                     for tb in tb/*.v; do
                       echo "==> slang: ''${dir}''${tb}"
                       ${pkgs.sv-lang}/bin/slang --lint-only --timescale 1ns/1ps -Weverything -Werror \
@@ -93,6 +95,7 @@
                 "*.sv"
                 "*/problem.env"
               ];
+              excludes = netlists;
             };
             shellcheck.excludes = [
               ".envrc"
@@ -109,30 +112,36 @@
               nil
               nixd
               verible
-              vhdl-ls # vhdl_ls language server (config: vhdl_ls.toml)
+              vhdl-ls # config in vhdl_ls.toml
               haskellPackages.sv2v
               yosys
               sv-lang
-              # physical layout: RTL -> GDSII flow and layout viewers
+              # layout
               librelane
               pdk-ciel
               klayout
               magic-vlsi
-              # gate-level graphs/schematics (yosys show renders via dot)
+              # schematics, yosys show needs dot
               graphviz
               netlistsvg
               xdot
+              # labs 5-6
+              bison
+              flex
+              gdb
+              valgrind
             ];
 
             shellHook = ''
-              # keep the sky130 PDK inside the repo (gitignored), not ~/.ciel;
-              # both librelane and ciel resolve their PDK home from PDK_ROOT
+              # keep the PDK in the repo instead of ~/.ciel
               export PDK_ROOT="$(git rev-parse --show-toplevel)/.ciel"
 
               echo "Lab1 dev shell."
               echo "  ./sim.sh  problemN   - compile + simulate problem N in the ModelSim container"
               echo "  ./wave.sh problemN   - simulate problem N, then open waveforms in gtkwave"
               echo "  librelane <cfg.yaml> - RTL -> GDSII layout (one-time PDK: ciel enable --pdk-family sky130)"
+              echo "  make -C l5 run C=S27 - build + run the lab 5 netlist parser"
+              echo "  make -C l6 run C=S27 - build + run the lab 6 simulator"
             '';
           };
         };
