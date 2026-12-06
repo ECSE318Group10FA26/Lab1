@@ -50,11 +50,6 @@ Install the following programs for the rest of the development environment \[opt
 - `spellcheck` (lint, format)
 - `python3` (compiling assembly for l2p2)
 
-Install the following programs for labs 5 and 6:
-
-- `gcc`, `make`
-- `bison`, `flex` (lab 5 parser)
-
 ## To run
 
 - Enter the provided devshell with `nix` manually or through direnv
@@ -125,25 +120,3 @@ the editor workspace rooted at the repo root so the file is found.
 - For problem 2, modify the `problem.env` to run the separate testbenches
   - One testbench is called `lookahead_adder_tb` and the other is called
     `lookahead_adder_cp_tb`
-
-## Labs 5 and 6 (C programs)
-
-Labs 5 and 6 are C programs built with `make`, not ModelSim problems. Run them from the
-dev shell.
-
-- The ISCAS circuits and input vectors are in `common/circuits` (`S27`, `S359`, `S385`)
-- `l5/1BisonFlex` is the parser as provided; our working copy is in `l5/src`
-- Lab 5:
-  - `make -C l5` builds `l5/build/lab5`
-  - `make -C l5 run C=S27` parses `common/circuits/S27.v` and saves the output to
-    `l5/out/S27.log`
-  - `make -C l5 lev C=S27` writes the intermediate file `l5/out/S27.lev`; lab5 takes
-    the output path as its second argument
-- Lab 6:
-  - `make -C l6` builds `l6/build/lab6` from `l6/src`
-  - `make -C l6 run C=S27 M=table` makes the lab 5 intermediate file, then simulates it
-    with `common/circuits/S27.vec`; use `M=scan` for input scanning
-  - `make -C l6 time C=S385` times both evaluate methods
-- `make -C l5 clean` / `make -C l6 clean` remove `build/` and `out/`
-- The flags use `-std=gnu17` because GCC 15 defaults to C23, which rejects the K&R
-  style in the provided parser
